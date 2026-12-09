@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with gamification stats and RBAC permissions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "role": { "type": "string", "enum": ["student", "instructor", "admin"] },
+        "totalXp": { "type": "number" },
+        "level": { "type": "number" },
+        "learningStreak": { "type": "number" },
+        "avatarUrl": { "type": "string", "maxLength": 1024 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastActiveAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Code submission evaluation record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "challengeId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 50000 },
+        "language": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["accepted", "rejected", "runtime_error", "timeout", "syntax_error"] },
+        "testsPassed": { "type": "number" },
+        "totalTests": { "type": "number" },
+        "executionTimeMs": { "type": "number" },
+        "score": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "challengeId", "code", "status", "score"]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Lesson completion and quiz performance record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "completed": { "type": "boolean" },
+        "quizScore": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "lessonId", "completed"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Pathway enrollment tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "learningPathId": { "type": "string", "maxLength": 128 },
+        "enrolledAt": { "type": "string", "format": "date-time" },
+        "progressPercentage": { "type": "number" }
+      },
+      "required": ["id", "userId", "learningPathId"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "Custom coding lab challenge authored by instructor or system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "slug": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 10000 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "category": { "type": "string", "maxLength": 100 },
+        "starterCode": { "type": "string", "maxLength": 10000 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "difficulty", "starterCode"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles, roles, and gamification points."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Code evaluation and execution submissions."
+    },
+    "/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Lesson completion records."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Curriculum pathway enrollments."
+    },
+    "/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/Challenge" },
+      "description": "Repository of coding exercises and challenges."
+    }
+  }
+}

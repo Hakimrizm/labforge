@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'nathaniatale@gmail.com' ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+      );
+    }
+
+    function isInstructor() {
+      return isSignedIn() && (
+        isAdmin() ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'instructor')
+      );
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == userId && isValidId(userId);
+      allow update: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // Code Submissions Collection
+    match /submissions/{submissionId} {
+      allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isInstructor() || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isInstructor() || isAdmin());
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid && isValidId(submissionId);
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Learning Progress Collection
+    match /progress/{progressId} {
+      allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isInstructor() || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isInstructor() || isAdmin());
+      allow create, update: if isSignedIn() && incoming().userId == request.auth.uid && isValidId(progressId);
+      allow delete: if isAdmin();
+    }
+
+    // Enrollments Collection
+    match /enrollments/{enrollmentId} {
+      allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isInstructor() || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isInstructor() || isAdmin());
+      allow create, update: if isSignedIn() && incoming().userId == request.auth.uid && isValidId(enrollmentId);
+      allow delete: if isAdmin();
+    }
+
+    // Challenges Repository
+    match /challenges/{challengeId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn() && (isInstructor() || isAdmin()) && isValidId(challengeId);
+      allow update: if isSignedIn() && (resource.data.authorId == request.auth.uid || isAdmin());
+      allow delete: if isAdmin();
+    }
+  }
+}

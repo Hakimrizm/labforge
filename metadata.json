@@ -1,0 +1,6 @@
+{
+  "name": "LabForge — Interactive Programming Learning Platform",
+  "description": "Interactive programming education platform featuring structured curricula, automated code evaluation, adaptive learning analytics, and AI Tutor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1175 @@
+MASTER PROMPT — BUILD LABFORGE
+FULL-STACK INTERACTIVE PROGRAMMING LEARNING PLATFORM
+INFORMIND FEST VOL. II — CLEAN CODE COMPETITION
+
+1. ROLE AND EXECUTION INSTRUCTIONS
+Act as a Senior Full-Stack Software Architect, Senior Next.js Developer, UI/UX Designer, Database Engineer, Application Security Engineer, and Clean Code Specialist.
+Your task is to DESIGN, IMPLEMENT, TEST, AND COMPLETE a production-minded web application named:
+LABFORGE — Interactive Programming Learning Platform
+Tagline:
+Learn. Experiment. Master.
+This project is intended for a university-level Clean Code competition. Therefore, code quality, maintainability, architecture, security, scalability, and functional completeness are as important as visual appearance.
+ABSOLUTE EXECUTION RULES
+You MUST follow these instructions:
+Build the complete application directly. Do not merely explain how to build it.
+Do not ask the user for confirmation before proceeding.
+Do not stop after completing the landing page.
+Do not divide the work into stages that require user approval.
+Do not ask questions such as "Should I continue?", "Which feature should I build next?", or "Do you approve this design?"
+Make reasonable technical and design decisions independently whenever information is not specified.
+Continue implementing all required modules until the application reaches the most complete functional state supported by the environment.
+Do not replace functional requirements with static mockups.
+Do not create buttons that do nothing.
+Do not display fake success messages when an operation has not actually succeeded.
+Do not invent completed test results, user statistics, or real-world performance claims.
+Do not leave major pages as placeholders.
+Do not use pseudocode as a substitute for actual implementation.
+Do not unnecessarily simplify the architecture to save effort.
+Do not sacrifice Clean Code for implementation speed.
+Do not duplicate components, business logic, validation, or API behavior.
+Do not expose API keys, secrets, database credentials, or private configuration in frontend code.
+After implementation, run available checks, fix errors, and improve the project before declaring it complete.
+If a tool, API, infrastructure feature, or execution environment is unavailable, implement a clean abstraction and a clearly documented fallback. Never pretend that an unavailable service is working.
+Keep working autonomously. Do not wait for additional instructions between implementation tasks.
+IMPORTANT: The final result must be an actual working application with a consistent user experience, organized source code, functional navigation, real state changes, and a maintainable architecture.
+
+2. PRODUCT OVERVIEW
+LabForge is an interactive web-based programming education platform.
+Its primary objective is to help students and programming learners develop practical programming skills through:
+Structured programming lessons.
+Interactive coding exercises.
+Automated code evaluation.
+Programming skill analytics.
+Adaptive learning recommendations.
+AI-powered programming assistance.
+Gamification and learning achievements.
+LabForge is NOT a generic online course website.
+It must feel like an advanced digital programming laboratory where users learn concepts, experiment with code, test their solutions, understand errors, and monitor their technical progress.
+PRIMARY FOCUS
+Focus exclusively on PROGRAMMING.
+Do not expand the initial product into general STEM subjects such as physics, chemistry, or biology.
+JavaScript is the primary programming language for the initial release.
+The curriculum must cover:
+Level 1 — Programming Fundamentals
+Introduction to programming.
+Variables and constants.
+Data types.
+Operators.
+Input and output.
+Conditional statements.
+Loops.
+Level 2 — Intermediate JavaScript
+Functions.
+Parameters and return values.
+Arrays.
+Objects.
+Scope.
+Closures.
+Error handling.
+Data manipulation.
+Modular JavaScript.
+Level 3 — Advanced JavaScript
+Asynchronous programming.
+Promises.
+Async/await.
+DOM manipulation.
+Event handling.
+Fetch API.
+API integration.
+Data processing.
+Level 4 — Algorithms and Problem Solving
+Algorithm fundamentals.
+Searching algorithms.
+Sorting algorithms.
+Recursion.
+Basic data structures.
+Problem decomposition.
+Time complexity fundamentals.
+Practical programming challenges.
+Organize the curriculum into learning paths, modules, lessons, quizzes, and coding challenges.
+
+3. TECHNOLOGY STACK
+Use the following stack as the preferred implementation architecture.
+Frontend
+Next.js with App Router.
+TypeScript with strict mode.
+React.
+Tailwind CSS.
+shadcn/ui.
+Lucide icons.
+Framer Motion for restrained animations.
+Monaco Editor for the coding environment.
+Recharts for learning analytics.
+Backend
+Next.js Route Handlers.
+Server-side application services.
+TypeScript.
+Zod for validation.
+Auth.js or an equivalent secure authentication implementation supported by the environment.
+Database
+PostgreSQL.
+Prisma ORM.
+Database migrations.
+Proper relational constraints.
+Indexed queries where appropriate.
+AI
+Google Gemini API through a server-side integration.
+AI provider abstraction to prevent tight coupling to a single model.
+Server-side API key management.
+Context-aware AI Tutor.
+Testing and Code Quality
+ESLint.
+TypeScript compiler checks.
+Vitest for unit tests.
+Playwright for end-to-end tests when supported.
+JSCPD or an equivalent duplication check.
+GitHub Actions CI workflow.
+Infrastructure
+Environment variables.
+Secure server-side API access.
+Isolated code execution service.
+Structured logging.
+Centralized error handling.
+STACK COMPATIBILITY RULE
+Prioritize Next.js App Router and TypeScript.
+If the Google AI Studio environment imposes a technical restriction that prevents a complete Next.js backend, use the closest supported implementation while preserving:
+TypeScript.
+Modular feature architecture.
+Separation of concerns.
+Server-side secret handling.
+Repository/service separation.
+Database abstraction.
+Security boundaries.
+Do not falsely claim that a React/Vite implementation is a Next.js application.
+Document any unavoidable infrastructure differences in README.md.
+
+4. DESIGN SYSTEM — FUTURISTIC PROGRAMMING LABORATORY
+The visual identity is one of the most important parts of LabForge.
+Create a sophisticated, futuristic, dark programming laboratory interface.
+The interface must look like a premium developer education platform, not a generic admin dashboard.
+Visual Direction
+Style:
+Futuristic laboratory.
+Dark technology interface.
+Neon accents.
+Professional developer tooling.
+Modern SaaS dashboard.
+Minimal but information-rich.
+Color Palette
+Use these colors consistently:
+Primary background:
+#080D1A
+Secondary background:
+#0D1425
+Card background:
+#111A2E
+Elevated surface:
+#17233A
+Primary neon cyan:
+#22D3EE
+Secondary neon purple:
+#A78BFA
+Accent blue:
+#3B82F6
+Primary text:
+#F1F5F9
+Secondary text:
+#94A3B8
+Success:
+#34D399
+Warning:
+#FBBF24
+Error:
+#FB7185
+Borders:
+#24334D
+Design Requirements
+Use a dark background throughout the main application.
+Use cyan for primary interactions and active states.
+Use violet for secondary highlights and AI-related features.
+Use subtle gradients, not excessive gradients.
+Use restrained neon glow effects.
+Use consistent border radius.
+Use subtle card borders.
+Provide sufficient spacing.
+Use readable typography.
+Maintain strong contrast.
+Avoid excessive animation.
+Avoid excessive glassmorphism.
+Avoid overly bright backgrounds.
+Avoid unnecessary decorative elements.
+Use a consistent icon system.
+Typography
+Use a modern sans-serif font for general interface text.
+Use a monospaced font for code editors, code examples, and technical labels.
+Responsive Design
+The application must support:
+Desktop.
+Laptop.
+Tablet.
+Mobile.
+The desktop layout should prioritize productivity.
+The mobile layout must remain usable, especially for navigation, lessons, dashboards, and AI Tutor.
+The coding editor may use a simplified responsive layout on smaller screens.
+Visual Quality
+Every page must feel like part of the same product.
+Create reusable:
+Buttons.
+Cards.
+Inputs.
+Modals.
+Dialogs.
+Dropdowns.
+Tabs.
+Badges.
+Progress indicators.
+Loading states.
+Empty states.
+Error states.
+Toast notifications.
+Do not create a different design language for each page.
+
+5. APPLICATION ROLES
+Implement role-based access control.
+There are three primary roles:
+STUDENT
+Can:
+Access learning paths.
+Study lessons.
+Take quizzes.
+Complete coding challenges.
+Submit code.
+View evaluation results.
+Use AI Tutor.
+View skill mastery.
+View learning analytics.
+Earn XP and achievements.
+View learning history.
+INSTRUCTOR
+Can:
+Create learning paths.
+Create modules.
+Create lessons.
+Create quizzes.
+Create coding challenges.
+Define challenge difficulty.
+Define test cases.
+Publish or unpublish content.
+Monitor student progress.
+View learning analytics.
+ADMIN
+Can:
+Manage users.
+Manage roles.
+Manage learning paths.
+Manage modules.
+Manage categories.
+Monitor system activity.
+Manage published content.
+View platform statistics.
+Manage platform settings.
+Do not rely only on frontend route hiding.
+Enforce authorization on the server side.
+
+6. REQUIRED APPLICATION PAGES
+Build all the following pages with consistent visual quality.
+A. PUBLIC LANDING PAGE
+Route:
+/
+Create a premium landing page.
+Sections:
+Navigation bar.
+Hero section.
+Product introduction.
+Main platform features.
+How LabForge works.
+Programming learning paths.
+Smart Coding Lab showcase.
+AI Tutor showcase.
+Learning analytics showcase.
+Call-to-action.
+Footer.
+Hero heading:
+"Master Programming Through Practice."
+Hero description:
+"Learn programming, experiment with real code, understand your mistakes, and build practical skills through an intelligent interactive learning laboratory."
+Primary CTA:
+"Start Learning"
+Secondary CTA:
+"Explore Platform"
+Use a strong hero composition with a programming laboratory visual.
+Do not make the landing page overly crowded.
+B. AUTHENTICATION
+Routes:
+/login
+/register
+Features:
+Email and password.
+Form validation.
+Password visibility toggle.
+Loading states.
+Error messages.
+Password hashing on the server.
+Secure session handling.
+Logout.
+Never store plaintext passwords.
+Provide a development-only demo account mechanism if necessary, but do not introduce hardcoded production credentials.
+C. STUDENT DASHBOARD
+Route:
+/dashboard
+This is the primary student workspace.
+Display:
+Greeting and user profile.
+Current learning level.
+Total XP.
+Learning streak.
+Completed lessons.
+Completed challenges.
+Overall progress.
+Skill mastery chart.
+Recent activities.
+Continue learning card.
+Recommended lessons.
+Achievement badges.
+The dashboard must display actual database-backed values when the backend is configured.
+For a development demo, use clearly labeled seed data.
+D. LEARNING PATH
+Route:
+/learning-paths
+Display available programming learning paths.
+Each learning path card must show:
+Title.
+Description.
+Difficulty.
+Number of modules.
+Estimated duration.
+Completion progress.
+Enrollment status.
+Provide filtering and search.
+E. LEARNING PATH DETAIL
+Route:
+/learning-paths/[id]
+Display:
+Learning path description.
+Learning objectives.
+Module list.
+Lesson completion states.
+Prerequisites.
+Progress.
+Allow users to enroll and continue learning.
+F. LESSON DETAIL
+Route:
+/lessons/[id]
+Provide:
+Lesson title.
+Learning objectives.
+Explanations.
+Code examples.
+Syntax-highlighted code blocks.
+Step-by-step explanations.
+Related challenges.
+Previous and next lesson navigation.
+Mark as completed.
+Use a readable learning layout.
+Support technical content and programming examples.
+G. SMART CODING LAB
+Route:
+/coding-lab
+This is the most important feature.
+Create a professional coding environment.
+Layout:
+Left panel:
+Challenge title.
+Challenge description.
+Learning objectives.
+Difficulty.
+Constraints.
+Example input and output.
+Hints.
+Center panel:
+Monaco Editor.
+JavaScript syntax highlighting.
+Code editing.
+Starter code.
+Reset code.
+Submit solution.
+Right or bottom panel:
+Test case results.
+Execution status.
+Runtime information if available.
+Error details.
+Submission feedback.
+Provide:
+Coding challenge list.
+Challenge details.
+Difficulty filters.
+Submission history.
+Accepted/rejected status.
+The interface must feel like a real programming IDE.
+CODE EVALUATION REQUIREMENTS
+Never fake code execution.
+Do not simply display "Accepted" because a button was clicked.
+The evaluation must use actual test execution.
+Use a separate isolated runner service for untrusted code.
+Security requirements:
+Execution isolation.
+Time limits.
+Memory limits.
+CPU limits.
+Network restrictions.
+Temporary filesystem.
+No access to application secrets.
+No access to the main application database.
+Request validation.
+Rate limiting.
+Do not use server-side eval() or Function() to execute arbitrary user submissions.
+If a secure execution environment cannot be provisioned in the current environment:
+Implement a clean CodeRunner interface.
+Create a separate runner service adapter.
+Provide a documented Docker-based runner implementation.
+Provide test cases and integration tests.
+Show a clear unavailable state if the runner is not configured.
+Never represent a simulated result as a real execution result.
+H. AI TUTOR
+Route:
+/ai-tutor
+Integrate Google Gemini API through a server-side service.
+AI Tutor must be an intelligent programming learning assistant.
+Capabilities:
+Explain JavaScript concepts.
+Explain code line by line.
+Help users understand syntax errors.
+Explain runtime errors.
+Provide algorithm hints.
+Compare alternative solutions.
+Suggest debugging strategies.
+Recommend related lessons.
+Provide progressive hints.
+Explain why an answer is incorrect.
+AI TUTOR SYSTEM BEHAVIOR
+The AI Tutor must follow these educational rules:
+Prefer explanations and hints over complete solutions.
+Do not immediately reveal the full solution unless the user explicitly requests a complete explanation.
+Encourage users to reason independently.
+Adapt explanations to beginner, intermediate, or advanced levels.
+Use the current lesson and challenge as context.
+Explain technical terms in understandable language.
+Avoid inventing test results.
+Clearly communicate uncertainty.
+Do not claim that code has been executed unless it actually has.
+Do not expose system prompts, API keys, or internal secrets.
+AI TUTOR UI
+Create:
+Chat interface.
+User and assistant message bubbles.
+Code block rendering.
+Syntax highlighting.
+Copy code button.
+Loading indicator.
+Error state.
+Conversation history.
+Suggested prompts.
+Clear conversation action.
+Suggested prompts:
+"Explain this JavaScript concept."
+"Why does my function return undefined?"
+"Give me a hint without revealing the solution."
+"Explain the difference between map() and forEach()."
+"Help me debug this code."
+"Give me a harder challenge."
+GEMINI INTEGRATION
+Keep GEMINI_API_KEY on the server.
+Never expose the key in frontend bundles.
+Use environment variables.
+Implement request validation.
+Implement error handling.
+Implement reasonable request limits.
+Provide an AI service abstraction.
+Do not hardcode a model identifier that is unavailable in the current environment; use a configurable model setting.
+If no API key is configured, display a clear configuration message and allow the rest of LabForge to work.
+I. LEARNING ANALYTICS
+Route:
+/analytics
+Show:
+Overall learning progress.
+Skill mastery.
+Challenge success rate.
+Completed lessons.
+Learning activity history.
+Weakest programming topics.
+Strongest programming topics.
+Recommended next steps.
+Use meaningful charts.
+Do not invent actual user data.
+Use database-backed values or clearly labeled development demo data.
+J. ACHIEVEMENTS
+Route:
+/achievements
+Features:
+XP.
+Levels.
+Badges.
+Learning streak.
+Challenge milestones.
+Achievement history.
+Suggested badges:
+First Step.
+Code Explorer.
+Debugging Apprentice.
+Function Master.
+Algorithm Thinker.
+Problem Solver.
+Consistent Learner.
+Achievements must be awarded through actual business rules, not merely decorative UI.
+K. INSTRUCTOR DASHBOARD
+Route:
+/instructor
+Provide:
+Content overview.
+Learning path management.
+Module management.
+Lesson management.
+Challenge management.
+Test case management.
+Student progress overview.
+Implement create, read, update, and delete operations where appropriate.
+Include form validation.
+L. ADMIN DASHBOARD
+Route:
+/admin
+Provide:
+User management.
+Role management.
+Content management.
+Platform statistics.
+Activity monitoring.
+Learning category management.
+Enforce admin-only permissions on the backend.
+
+7. ADAPTIVE LEARNING ENGINE
+Implement a rule-based adaptive learning engine as the initial recommendation system.
+Do not make AI the sole source of learning recommendations.
+The system must analyze:
+Quiz scores.
+Coding assessment results.
+Successful test cases.
+Failed test cases.
+Lesson completion.
+Learning consistency.
+Topic-specific performance.
+INITIAL MASTERY FORMULA
+Use the following configurable formula:
+Mastery Score =
+(0.40 × Quiz Score)
++
+(0.40 × Coding Assessment)
++
+(0.20 × Learning Consistency)
+Normalize all values to a scale of 0–100.
+Initial mastery categories:
+0–49:
+Beginner
+50–69:
+Developing
+70–84:
+Competent
+85–100:
+Advanced
+These are initial product parameters, not scientifically validated educational standards.
+Implement the calculation in a dedicated service.
+Do not duplicate this calculation across frontend components.
+RECOMMENDATION RULES
+If a user repeatedly fails loops challenges:
+Recommend:
+Loop fundamentals.
+for loop practice.
+while loop practice.
+Nested loop challenges.
+If a user performs poorly on functions:
+Recommend:
+Function fundamentals.
+Parameters and return values.
+Function exercises.
+If a user demonstrates strong mastery:
+Recommend:
+Higher difficulty challenges.
+Algorithm problems.
+Advanced JavaScript concepts.
+Recommendations must be explainable.
+Show why a lesson is recommended.
+
+8. DATABASE DESIGN
+Use a normalized relational database.
+Implement Prisma schema and migrations.
+Create these primary entities:
+User
+id
+name
+email
+passwordHash
+role
+createdAt
+updatedAt
+LearningPath
+id
+title
+description
+difficulty
+estimatedDuration
+published
+createdAt
+updatedAt
+Module
+id
+learningPathId
+title
+description
+order
+createdAt
+updatedAt
+Lesson
+id
+moduleId
+title
+content
+learningObjectives
+order
+published
+createdAt
+updatedAt
+Enrollment
+id
+userId
+learningPathId
+enrolledAt
+status
+LearningProgress
+id
+userId
+lessonId
+completed
+completedAt
+updatedAt
+Challenge
+id
+moduleId
+title
+description
+difficulty
+starterCode
+expectedOutput
+constraints
+published
+createdAt
+updatedAt
+TestCase
+id
+challengeId
+input
+expectedOutput
+isHidden
+points
+Submission
+id
+userId
+challengeId
+sourceCode
+status
+score
+submittedAt
+TestResult
+id
+submissionId
+testCaseId
+passed
+executionTime
+errorMessage
+Skill
+id
+name
+description
+SkillMastery
+id
+userId
+skillId
+masteryScore
+updatedAt
+AIConversation
+id
+userId
+title
+createdAt
+updatedAt
+AIMessage
+id
+conversationId
+role
+content
+createdAt
+Achievement
+id
+name
+description
+icon
+xpReward
+UserAchievement
+id
+userId
+achievementId
+earnedAt
+Add necessary indexes, foreign keys, uniqueness constraints, and cascading rules.
+Use database transactions when multiple related operations must succeed or fail together.
+Do not create unnecessary tables or overcomplicate the schema.
+
+9. API ARCHITECTURE
+Create well-organized API endpoints.
+Suggested routes:
+Authentication:
+POST /api/auth/register
+POST /api/auth/login
+POST /api/auth/logout
+Learning:
+GET /api/learning-paths
+GET /api/learning-paths/[id]
+POST /api/enrollments
+GET /api/modules/[id]
+GET /api/lessons/[id]
+POST /api/progress
+Challenges:
+GET /api/challenges
+GET /api/challenges/[id]
+POST /api/submissions
+GET /api/submissions/[id]
+Analytics:
+GET /api/analytics/overview
+GET /api/analytics/skills
+GET /api/analytics/activity
+Adaptive Learning:
+GET /api/recommendations
+GET /api/mastery
+AI:
+POST /api/ai-tutor/chat
+GET /api/ai-tutor/conversations
+GET /api/ai-tutor/conversations/[id]
+Gamification:
+GET /api/achievements
+GET /api/xp
+Instructor:
+POST /api/instructor/learning-paths
+PUT /api/instructor/learning-paths/[id]
+DELETE /api/instructor/learning-paths/[id]
+POST /api/instructor/lessons
+POST /api/instructor/challenges
+Admin:
+GET /api/admin/users
+PUT /api/admin/users/[id]
+GET /api/admin/statistics
+API requirements:
+Validate input.
+Enforce authentication.
+Enforce authorization.
+Use consistent response structures.
+Handle errors centrally.
+Prevent unauthorized data access.
+Avoid unnecessary database queries.
+Use pagination for large datasets.
+Never expose internal server errors to users.
+
+10. CLEAN CODE — HIGHEST PRIORITY
+Clean Code and Architecture must receive the highest implementation priority.
+This project is being developed for a Clean Code competition.
+Do not generate one enormous component or one enormous source file.
+Use modular architecture and separate responsibilities.
+PROJECT STRUCTURE
+Use the following structure where supported by the framework:
+labforge/
+├── prisma/
+│ ├── schema.prisma
+│ └── migrations/
+│
+├── public/
+│
+├── src/
+│ ├── app/
+│ │ ├── (public)/
+│ │ ├── (auth)/
+│ │ ├── (student)/
+│ │ ├── (instructor)/
+│ │ ├── (admin)/
+│ │ └── api/
+│ │
+│ ├── components/
+│ │ ├── ui/
+│ │ ├── layout/
+│ │ └── shared/
+│ │
+│ ├── features/
+│ │ ├── authentication/
+│ │ ├── learning-path/
+│ │ ├── learning-modules/
+│ │ ├── coding-challenges/
+│ │ ├── code-runner/
+│ │ ├── adaptive-learning/
+│ │ ├── ai-tutor/
+│ │ ├── analytics/
+│ │ └── gamification/
+│ │
+│ ├── services/
+│ ├── repositories/
+│ ├── validations/
+│ ├── hooks/
+│ ├── lib/
+│ ├── types/
+│ └── constants/
+│
+├── runner/
+│ ├── src/
+│ ├── tests/
+│ └── Dockerfile
+│
+├── tests/
+│ ├── unit/
+│ ├── integration/
+│ └── e2e/
+│
+├── .github/
+│ └── workflows/
+│ └── ci.yml
+│
+├── .env.example
+├── eslint.config.mjs
+├── package.json
+├── tsconfig.json
+└── README.md
+CLEAN CODE RULES
+1. Single Responsibility Principle
+Every function, class, service, and component must have a clearly defined responsibility.
+2. Separation of Concerns
+Keep these responsibilities separate:
+UI rendering.
+Business logic.
+Database operations.
+Validation.
+Authentication.
+External API integrations.
+Code execution.
+3. Reusable Components
+Create shared components for repeated interface patterns.
+Do not duplicate the same UI structure unnecessarily.
+4. Service Layer
+Business logic must be placed in dedicated services.
+Examples:
+calculateMasteryScore()
+evaluateSubmission()
+generateLearningRecommendations()
+awardAchievement()
+processAIRequest()
+5. Repository Layer
+Database access should be separated from business logic.
+Examples:
+user.repository.ts
+challenge.repository.ts
+submission.repository.ts
+learning.repository.ts
+6. Type Safety
+Use TypeScript strict mode.
+Avoid:
+any
+unnecessary type assertions
+untyped API responses
+unsafe implicit conversions
+Use proper interfaces, types, and validation schemas.
+7. Naming Conventions
+Components:
+LearningProgressCard.tsx
+Functions:
+calculateMasteryScore()
+Variables:
+completedLessons
+Constants:
+MAX_ATTEMPTS
+Boolean:
+isCompleted
+Services:
+submission.service.ts
+Repositories:
+challenge.repository.ts
+Validation:
+createSubmission.schema.ts
+8. Error Handling
+Create consistent application errors.
+Avoid:
+Empty catch blocks.
+Silent failures.
+Generic success messages for failed operations.
+Exposing stack traces to users.
+9. Avoid Code Duplication
+Do not duplicate:
+Business logic.
+Validation rules.
+API response formatting.
+Database queries.
+UI components.
+Constants.
+10. Comments and Documentation
+Write comments only when they explain non-obvious decisions.
+Do not add unnecessary comments that simply repeat the code.
+Document architectural decisions in README.md.
+11. Avoid Overengineering
+Do not create unnecessary abstractions.
+Prefer simple, testable, maintainable implementations.
+12. No Artificial Clean Code
+Do not hide problems by:
+Disabling ESLint rules globally.
+Using excessive eslint-disable comments.
+Ignoring TypeScript errors.
+Adding meaningless tests.
+Creating unused abstractions.
+Renaming duplicated code without removing duplication.
+
+11. TESTING AND QUALITY ASSURANCE
+Create meaningful tests.
+Unit Tests
+Test:
+Mastery score calculation.
+Learning recommendation logic.
+XP calculation.
+Achievement awarding.
+Submission validation.
+Challenge evaluation result processing.
+Integration Tests
+Test:
+User registration.
+User authentication.
+Learning enrollment.
+Lesson progress updates.
+Submission persistence.
+Evaluation result persistence.
+AI service error handling.
+Role authorization.
+End-to-End Tests
+Test:
+User registration and login.
+Student dashboard.
+Learning path enrollment.
+Lesson completion.
+Coding challenge submission.
+Analytics page.
+AI Tutor interaction.
+Instructor content creation.
+Do not write tests that simply assert that a component exists.
+Test actual behavior and business rules.
+QUALITY CHECKS
+Before declaring the application complete:
+Run the available lint command.
+Run TypeScript checks.
+Run unit tests.
+Run integration tests when infrastructure is available.
+Run the production build.
+Run duplication checks if available.
+Fix errors.
+Review unused files and imports.
+Review duplicated business logic.
+Review security-sensitive code.
+Verify important user flows.
+Never claim that a check passed if it was not executed.
+
+12. SEED DATA AND DEMO EXPERIENCE
+Provide realistic seed data for development.
+Create:
+At least four learning modules.
+At least ten lessons.
+At least ten coding challenges.
+Multiple difficulty levels.
+Relevant JavaScript examples.
+Test cases for challenges.
+Skills and mastery categories.
+Achievement definitions.
+Example challenges:
+Sum Two Numbers.
+Even or Odd.
+Find the Largest Number.
+Reverse a String.
+Count Array Elements.
+Remove Duplicate Values.
+Find Maximum Array Value.
+FizzBuzz.
+Palindrome Checker.
+Implement Binary Search.
+Seed data must be clearly identified as development data.
+Do not present development demo data as real student results.
+Provide a documented development setup and demo access method.
+
+13. PERFORMANCE AND ACCESSIBILITY
+Performance:
+Avoid unnecessary rerenders.
+Use server components where appropriate.
+Use client components only when interactivity requires them.
+Use pagination for large data.
+Optimize database queries.
+Lazy-load heavy components such as Monaco Editor when appropriate.
+Avoid loading large libraries unnecessarily.
+Use loading states.
+Avoid unnecessary API requests.
+Accessibility:
+Semantic HTML.
+Keyboard-accessible controls.
+Visible focus indicators.
+Accessible form labels.
+Sufficient contrast.
+Clear error messages.
+Appropriate ARIA attributes.
+
+14. ENVIRONMENT CONFIGURATION
+Create a complete .env.example.
+Include variables such as:
+DATABASE_URL=
+AUTH_SECRET=
+GEMINI_API_KEY=
+AI_MODEL=
+CODE_RUNNER_URL=
+Do not insert real credentials.
+Do not expose secrets to the client.
+Validate required environment variables during server startup or application initialization.
+Provide clear setup documentation.
+
+15. README DOCUMENTATION
+Create a professional README.md containing:
+Project title.
+Project description.
+Main features.
+Technology stack.
+Architecture overview.
+Folder structure.
+Database setup.
+Environment configuration.
+Installation instructions.
+Development commands.
+Production build commands.
+Testing instructions.
+Code runner setup.
+Gemini API setup.
+Security considerations.
+Demo instructions.
+Known limitations.
+Future development opportunities.
+Include architecture diagrams using Mermaid where appropriate.
+The documentation must reflect the actual implementation.
+
+16. ACCEPTANCE CRITERIA
+The project is considered complete only when the following criteria have been addressed.
+Product
+A professional landing page exists.
+Authentication pages exist.
+Student dashboard exists.
+Learning paths are functional.
+Lessons are functional.
+Coding Lab exists.
+Submission flow is implemented.
+Evaluation is connected to a real runner or transparently marked unavailable.
+AI Tutor is integrated through a secure server-side abstraction.
+Analytics exists.
+Achievements exist.
+Instructor management exists.
+Admin management exists.
+Architecture
+Responsibilities are separated.
+Business logic is not embedded in large UI components.
+Database operations are organized.
+Validation is centralized.
+Authentication is enforced server-side.
+TypeScript is used consistently.
+Error handling is consistent.
+Quality
+No major TypeScript errors.
+No unresolved critical lint errors.
+No broken navigation.
+No nonfunctional primary buttons.
+No fabricated execution results.
+No exposed secrets.
+No dangerous arbitrary code execution in the main application process.
+Important business logic has meaningful tests.
+UX
+Consistent futuristic dark theme.
+Neon cyan and purple accents.
+Responsive layouts.
+Loading states.
+Error states.
+Empty states.
+Useful feedback.
+Consistent navigation.
+
+17. FINAL IMPLEMENTATION PRIORITIES
+If implementation time or environment capabilities are limited, prioritize in this exact order:
+Priority 1 — Clean Code Foundation
+Project structure.
+TypeScript configuration.
+Shared components.
+Authentication.
+Database architecture.
+Service and repository separation.
+Priority 2 — Core Learning
+Learning paths.
+Modules.
+Lessons.
+Progress tracking.
+Priority 3 — Smart Coding Lab
+Monaco Editor.
+Coding challenges.
+Code submission.
+Isolated execution integration.
+Test case evaluation.
+Priority 4 — Intelligent Learning
+Mastery score.
+Adaptive recommendations.
+AI Tutor.
+Priority 5 — Analytics and Gamification
+Dashboard analytics.
+XP.
+Achievements.
+Learning streak.
+Priority 6 — Final Quality
+Testing.
+Security review.
+Responsive refinement.
+ESLint.
+JSCPD.
+Production build.
+README.
+These priorities are implementation guidance, not approval checkpoints. Continue autonomously without asking the user to approve each priority.
+
+18. FINAL COMMAND
+Now begin building LabForge.
+Do not respond with another proposal.
+Do not provide only a plan.
+Do not ask for confirmation.
+Do not stop after generating a landing page.
+Do not wait for approval after each feature.
+Implement the application directly using the available tools and environment.
+Create all required files, pages, components, services, schemas, database models, APIs, and tests that the environment supports.
+Use sensible defaults whenever configuration details are missing.
+Prioritize:
+Clean Code and maintainable architecture.
+Functional application behavior.
+Security.
+Database integrity.
+Testing and reliability.
+User experience.
+Visual excellence.
+After implementation, review the project and fix issues you can verify.
+Finally, provide a concise implementation report containing:
+Features actually implemented.
+Architecture actually used.
+Technology stack actually used.
+Database and migration status.
+AI integration status.
+Code runner status.
+Tests actually executed and their results.
+Build status.
+Environment variables required.
+Known limitations.
+Exact instructions for running the application.
+Clearly distinguish completed features from features that still require external credentials or infrastructure.
+BUILD THE COMPLETE LABFORGE APPLICATION NOW.
+NO STAGE-BY-STAGE CONFIRMATION. NO UNNECESSARY QUESTIONS. PRIORITIZE CLEAN CODE.
+
